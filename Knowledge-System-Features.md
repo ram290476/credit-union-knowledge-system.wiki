@@ -1,6 +1,6 @@
 # Knowledge System Features
 
-> **Implementation status (2026-10-24 PT):** ingestion, conflict resolution, and answers are on `main` ([#12](https://github.com/ram290476/credit-union-knowledge-system/pull/12), [#13](https://github.com/ram290476/credit-union-knowledge-system/pull/13), [#14](https://github.com/ram290476/credit-union-knowledge-system/pull/14)). The practice-question score in the README is still [#5](https://github.com/ram290476/credit-union-knowledge-system/issues/5). The Cursor cloud agent ([session](https://cursor.com/agents/bc-1f8c6c8f-dca4-5edb-a673-3d21abc4824a)) delivers the rest by PR.
+> **Implementation status (2026-10-24 PT):** ingestion, conflict resolution, answers, and the practice score are on `main` ([#12](https://github.com/ram290476/credit-union-knowledge-system/pull/12), [#13](https://github.com/ram290476/credit-union-knowledge-system/pull/13), [#14](https://github.com/ram290476/credit-union-knowledge-system/pull/14), [#15](https://github.com/ram290476/credit-union-knowledge-system/pull/15)). Public `final_score` is 0.969. The Cursor cloud agent ([session](https://cursor.com/agents/bc-1f8c6c8f-dca4-5edb-a673-3d21abc4824a)) delivered each piece by PR.
 
 | Feature | Requirement (assignment) | Planned approach | Status | Issue |
 |---|---|---|---|---|
@@ -9,5 +9,5 @@
 | Citations | `Source(url, snapshot_id, quote)`; the right page earns extra credit | Each answer source is the page URL, snapshot id, and a short quote | Implemented | [#4](https://github.com/ram290476/credit-union-knowledge-system/issues/4) |
 | Abstention | When the site doesn't say, answer "I don't know" (`confident=False`) | Fixed abstention sentence, no sources, no digits | Implemented | [#4](https://github.com/ram290476/credit-union-knowledge-system/issues/4) |
 | Freshness / temporal awareness | No `as_of` → latest snapshot; `as_of` → the site as it stood on that date (e.g. a jumbo cert at 3.90% in May vs 4.00% in Sep) | `answer()` calls `snapshot_as_of` and ignores later snapshots | Implemented | [#4](https://github.com/ram290476/credit-union-knowledge-system/issues/4) |
-| Consistency & speed | Same answer for reworded or repeated questions; ≤2 s per answer for full marks | Deterministic pipeline; precomputed index | Planned | [#5](https://github.com/ram290476/credit-union-knowledge-system/issues/5) |
-| Evaluation | Run `harness/run_eval.py` on 40 practice questions | Score tracking + miss analysis | Planned | [#5](https://github.com/ram290476/credit-union-knowledge-system/issues/5) |
+| Consistency & speed | Same answer for reworded or repeated questions; ≤2 s per answer for full marks | Deterministic scan of one snapshot. Practice consistency 1.0, p95 0.15 s | Measured | [#5](https://github.com/ram290476/credit-union-knowledge-system/issues/5) |
+| Evaluation | Run `harness/run_eval.py` on 40 practice questions | README records 0.969. `dup-005` is 0 because `must_include` is empty | Score recorded | [#5](https://github.com/ram290476/credit-union-knowledge-system/issues/5) |

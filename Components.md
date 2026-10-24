@@ -1,6 +1,6 @@
 # Components
 
-> **Implementation status (2026-10-24 PT):** snapshot ingestion ([PR #12](https://github.com/ram290476/credit-union-knowledge-system/pull/12), [`b56b20c`](https://github.com/ram290476/credit-union-knowledge-system/commit/b56b20cacb52b601e5647d382195cd65e4b87504)), conflict resolution ([PR #13](https://github.com/ram290476/credit-union-knowledge-system/pull/13), [`518121c`](https://github.com/ram290476/credit-union-knowledge-system/commit/518121cd7e538ac66cc5300ebb83876b3c169d90)), and answers with citations or abstention ([PR #14](https://github.com/ram290476/credit-union-knowledge-system/pull/14), [`5cc75dc`](https://github.com/ram290476/credit-union-knowledge-system/commit/5cc75dcc83cdc901466242fa104c8d6b7a038cae)) are on `main`. Recording the practice-question score is still [#5](https://github.com/ram290476/credit-union-knowledge-system/issues/5). The Cursor cloud agent ([session](https://cursor.com/agents/bc-1f8c6c8f-dca4-5edb-a673-3d21abc4824a)) delivers each remaining piece by PR.
+> **Implementation status (2026-10-24 PT):** snapshot ingestion ([PR #12](https://github.com/ram290476/credit-union-knowledge-system/pull/12), [`b56b20c`](https://github.com/ram290476/credit-union-knowledge-system/commit/b56b20cacb52b601e5647d382195cd65e4b87504)), conflict resolution ([PR #13](https://github.com/ram290476/credit-union-knowledge-system/pull/13), [`518121c`](https://github.com/ram290476/credit-union-knowledge-system/commit/518121cd7e538ac66cc5300ebb83876b3c169d90)), answers with citations or abstention ([PR #14](https://github.com/ram290476/credit-union-knowledge-system/pull/14), [`5cc75dc`](https://github.com/ram290476/credit-union-knowledge-system/commit/5cc75dcc83cdc901466242fa104c8d6b7a038cae)), and the practice score ([PR #15](https://github.com/ram290476/credit-union-knowledge-system/pull/15), [`f7f5ca3`](https://github.com/ram290476/credit-union-knowledge-system/commit/f7f5ca35024f84873624ef2fcac9c2be7e8001a6)) are on `main`. The public `run_eval.py` result is 0.969. The build log ([#1](https://github.com/ram290476/credit-union-knowledge-system/issues/1)) stays open. The Cursor cloud agent ([session](https://cursor.com/agents/bc-1f8c6c8f-dca4-5edb-a673-3d21abc4824a)) delivered each piece by PR.
 
 | Component | Description | Responsibility | Status | Issue |
 |---|---|---|---|---|
@@ -13,7 +13,7 @@
 | Conflict resolver | Contradiction detection | Separate tiers from conflicts; pick the winner with a reason; feed `conflicts()` | Implemented | [#3](https://github.com/ram290476/credit-union-knowledge-system/issues/3) |
 | Answer generator | Member-facing answer | Single correct value, sources, `conflict_note` | Implemented | [#4](https://github.com/ram290476/credit-union-knowledge-system/issues/4) |
 | Abstention gate | Honesty check | Return `confident=False` when the answer is unsupported | Implemented | [#4](https://github.com/ram290476/credit-union-knowledge-system/issues/4) |
-| Evaluator | Kit scorer | `run_eval.py` + `scoring.py` | Kit-provided | [#5](https://github.com/ram290476/credit-union-knowledge-system/issues/5) |
+| Evaluator | Kit scorer | `run_eval.py` + `scoring.py`. Public score 0.969 is in the README | Score recorded | [#5](https://github.com/ram290476/credit-union-knowledge-system/issues/5) |
 
 `answer()` uses `snapshot_as_of`. `None` is the newest snapshot. A date selects the latest `taken_on` on or before that date, so 2026-05-31 is `02_2026-05-19_recrawl`.
 
@@ -24,7 +24,7 @@
 - **Loader** (`knowledge/snapshot_loader.py`, `load_snapshot_dir`): reads `manifest.json` and the listed markdown pages. A page path that escapes the snapshot directory is refused. The scorer passes `Snapshot` objects directly; the loader is for local smoke runs.
 - **Parser** (`knowledge/parse.py`): splits markdown into passages and qualified facts. Table headers tag APY, APR, dividend, rate, and fee. Balance-tier cells stay in the row label and in a `tier:` qualifier, so two savings tiers do not share a label. Prose percents take the metric from nearby words. Illustrative sentences are tagged `example`. Each fact stores a `template` with amounts blanked for later comparison.
 - **Store** (`knowledge/store.py`): keeps every page, passage, and fact with snapshot id, date, canonical URL, and a SHA-256 of the raw markdown. Canonical URLs lower-case the host, drop `www.`, drop the fragment, and strip a trailing slash. Re-ingesting the same `snapshot_id` replaces that snapshot. Added, changed, removed, and unchanged URLs are computed against the previous snapshot by `taken_on`, so ingest order does not matter. `snapshot_as_of(None)` is the newest snapshot; a date selects the latest `taken_on` on or before that date.
-- **Answers and conflicts** are implemented. See the sections below. The practice-question score in the README is still [#5](https://github.com/ram290476/credit-union-knowledge-system/issues/5).
+- **Answers and conflicts** are implemented. See the sections below. The practice score is recorded in the README ([#5](https://github.com/ram290476/credit-union-knowledge-system/issues/5)).
 
 ## Conflict resolution behavior
 
@@ -69,3 +69,7 @@ Conflict-resolution unit tests, the self-test gold item, and three resolutions f
 Unit tests, then `answer()` on the five kit snapshots. The May 31 question cites `02_2026-05-19_recrawl` at 3.90% APY. The same question with no date cites the latest snapshot at 4.00% APY. The 7/1 ARM rate abstains with no digits. The routing number cites the cash-management page.
 
 ![Answers with citations, an as-of date, and abstention](images/answers-citations.png)
+
+Public practice run of `harness/run_eval.py` (40 questions, no API key). `final_score` 0.969. `dup-005` is the only miss: `must_include` is empty, so correctness stays 0 without the optional judge. The conflicts pillar is omitted because the public file has no gold set.
+
+![Practice evaluation score 0.969](images/practice-eval.png)

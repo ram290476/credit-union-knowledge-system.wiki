@@ -13,10 +13,12 @@
 - Python 3.9+ locally. Grading uses Python 3.11 and the organizers' own copy of harness/eval, so changing them has no effect.
 
 ## Tools / frameworks
-Python. The stack inside `solution.py` is open (rules, embeddings, LLM); the choice is **planned** and will be recorded in `NOTES.md` and the [Build Log](Build-Log).
+Python, stdlib only. `solution.py` uses qualified facts and page text. It does not call a model. The optional kit judge (`ANTHROPIC_API_KEY`) is documented in `NOTES.md` and was unset for the recorded score.
 
 ## CI
-`.github/workflows/validate.yml` runs ruff, unit tests, and a five-snapshot fixture smoke on pull requests and on pushes to `main` ([#12](https://github.com/ram290476/credit-union-knowledge-system/pull/12)). Running the public eval in CI is still [#5](https://github.com/ram290476/credit-union-knowledge-system/issues/5).
+`.github/workflows/validate.yml` runs ruff, unit tests, and a five-snapshot fixture smoke on pull requests and on pushes to `main` ([#12](https://github.com/ram290476/credit-union-knowledge-system/pull/12)). The public eval is not in CI: the website snapshots are not committed ([#5](https://github.com/ram290476/credit-union-knowledge-system/issues/5)). The README records the local result, `final_score` 0.969.
+
+![Practice evaluation score 0.969](images/practice-eval.png)
 
 ## Dev & test loop
 Implement → run the public eval → read the missed questions → iterate → open a PR.

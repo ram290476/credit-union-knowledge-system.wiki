@@ -53,12 +53,35 @@ Build a knowledge system that knows what's true *now*. The input is five snapsho
 
 ![Answers with citations, an as-of date, and abstention](images/answers-citations.png)
 
+## 2026-10-24 (PT): practice score recorded
+
+[#5](https://github.com/ram290476/credit-union-knowledge-system/issues/5) is on `main`.
+
+- Pull request: [#15](https://github.com/ram290476/credit-union-knowledge-system/pull/15)
+- Squash commit: [`f7f5ca3`](https://github.com/ram290476/credit-union-knowledge-system/commit/f7f5ca35024f84873624ef2fcac9c2be7e8001a6) — `Record the practice-question score from run_eval.py. (#15)`
+- `validate` passed on the PR (run [40126659505](https://github.com/ram290476/credit-union-knowledge-system/actions/runs/40126659505)). The only workflow is `validate`. No deploy or Terraform plan ran.
+
+`harness/run_eval.py` on the 40 public questions, with `ANTHROPIC_API_KEY` unset:
+
+| Measure | Result |
+|---|---|
+| `qa_score` / `final_score` | 0.969 |
+| Consistency | 1.0 |
+| Speed | p95 0.15 s, score 1.0 |
+| Ingest | 7.5 s |
+| Stale-trap hits | 0 |
+| Errors | 0 |
+
+The public file has no conflicts gold set, so that pillar is omitted. Every category scored 1.00 except `list_completeness` (0.75). The miss is `dup-005` (weight 2.0): `must_include` is empty, so the deterministic scorer records correctness 0 unless the kit's optional judge runs. The answer still lists the certificate APYs. No practice answers are hard-coded. The build log issue ([#1](https://github.com/ram290476/credit-union-knowledge-system/issues/1)) stays open.
+
+![Practice evaluation score 0.969](images/practice-eval.png)
+
 ## Plan going forward
 1. Snapshot ingestion ([#2](https://github.com/ram290476/credit-union-knowledge-system/issues/2)): merged in [#12](https://github.com/ram290476/credit-union-knowledge-system/pull/12).
 2. Conflict resolution ([#3](https://github.com/ram290476/credit-union-knowledge-system/issues/3)): merged in [#13](https://github.com/ram290476/credit-union-knowledge-system/pull/13).
 3. Answer generation ([#4](https://github.com/ram290476/credit-union-knowledge-system/issues/4)): merged in [#14](https://github.com/ram290476/credit-union-knowledge-system/pull/14).
-4. Evaluation ([#5](https://github.com/ram290476/credit-union-knowledge-system/issues/5)): run the kit's scoring tools on the practice questions, record the score in the README, and note the one item the deterministic scorer cannot grade.
-5. Docs: README with setup, architecture, decisions and score. That score lands with [#5](https://github.com/ram290476/credit-union-knowledge-system/issues/5).
+4. Evaluation ([#5](https://github.com/ram290476/credit-union-knowledge-system/issues/5)): merged in [#15](https://github.com/ram290476/credit-union-knowledge-system/pull/15). Public score 0.969.
+5. Build log ([#1](https://github.com/ram290476/credit-union-knowledge-system/issues/1)): left open. This page is the log.
 
 ## Decision log
 | Date | Decision | Why |
@@ -82,3 +105,5 @@ Build a knowledge system that knows what's true *now*. The input is five snapsho
 | 2026-10-24 | Abstain with a fixed sentence and no digits | Unpublished rates (7/1 ARM, construction loan) must not guess. The scorer treats extra numbers as a failed refusal. |
 | 2026-10-24 | Attach `conflict_note` only on a whole-token match | "2.50%" is not inside "12.50%". The note can name stale values; the answer text does not. |
 | 2026-10-24 | No separate index | Scanning one snapshot's facts answered the practice set with a p95 of 0.15 seconds. |
+| 2026-10-24 | Record 0.969 and leave `dup-005` to the optional judge | `must_include` is empty, so the deterministic scorer scores that item 0. Hard-coding the 40 practice answers would not help the hidden set. |
+| 2026-10-24 | Do not run the public eval in CI | The website snapshots are not committed. `validate` keeps the synthetic five-snapshot smoke. |
