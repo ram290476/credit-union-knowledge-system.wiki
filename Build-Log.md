@@ -29,9 +29,21 @@ Build a knowledge system that knows what's true *now*. The input is five snapsho
 
 ![Five-snapshot smoke: 3294 pages, 13663 facts, smoke ok](images/ingest-five-snapshot-smoke.png)
 
+## 2026-10-24 (PT): conflict resolution merged
+
+[#3](https://github.com/ram290476/credit-union-knowledge-system/issues/3) is on `main`.
+
+- Pull request: [#13](https://github.com/ram290476/credit-union-knowledge-system/pull/13)
+- Squash commit: [`518121c`](https://github.com/ram290476/credit-union-knowledge-system/commit/518121cd7e538ac66cc5300ebb83876b3c169d90) — `Resolve disagreeing rates to the newest authoritative page. (#13)`
+- `validate` passed on the PR (run [40125365805](https://github.com/ram290476/credit-union-knowledge-system/actions/runs/40125365805)) and again on the push to `main` (run [40125968678](https://github.com/ram290476/credit-union-knowledge-system/actions/runs/40125968678)). The only workflow is `validate`. No deploy or Terraform plan ran, so nothing was canceled.
+
+`conflicts()` now returns disagreeing facts with a winning value and a reason. The kit self-test gold item (6-month certificate APY 2.95% versus 3.50%) resolves to 3.50% with F1 1.0. The five website snapshots produce 25 conflicts, including the 10-month jumbo special (4.00% APY) and the 60-month and 84-month auto rates (5.39% and 5.59% APR). `answer()` still abstains. Component status: [Components](Components), [Architecture](Architecture), [Backend Implementation](Backend-Implementation).
+
+![Conflict resolution self-test and five-snapshot conflicts](images/conflicts-selftest.png)
+
 ## Plan going forward
 1. Snapshot ingestion ([#2](https://github.com/ram290476/credit-union-knowledge-system/issues/2)): merged in [#12](https://github.com/ram290476/credit-union-knowledge-system/pull/12).
-2. Conflict resolution ([#3](https://github.com/ram290476/credit-union-knowledge-system/issues/3)): detect facts that differ across snapshots and prefer the most recent authoritative source, recording why.
+2. Conflict resolution ([#3](https://github.com/ram290476/credit-union-knowledge-system/issues/3)): merged in [#13](https://github.com/ram290476/credit-union-knowledge-system/pull/13).
 3. Answer generation ([#4](https://github.com/ram290476/credit-union-knowledge-system/issues/4)): retrieve, answer with citations (snapshot + page), and abstain when unsupported.
 4. Evaluation ([#5](https://github.com/ram290476/credit-union-knowledge-system/issues/5)): run the kit's scoring tools on the practice questions and iterate.
 5. Docs: README with setup, architecture, decisions and score.
@@ -47,3 +59,7 @@ Build a knowledge system that knows what's true *now*. The input is five snapsho
 | 2026-10-24 | `as_of` uses `taken_on`, and re-ingest replaces by `snapshot_id` | Out-of-order calls still resolve 2026-05-31 to `02_2026-05-19_recrawl`. |
 | 2026-10-24 | Canonical URL: lower-case host, drop `www.`, drop the fragment, strip a trailing slash, keep the query | The same page lines up across the five crawls. |
 | 2026-10-24 | Leave `answer()` and `conflicts()` as protocol stubs | [#3](https://github.com/ram290476/credit-union-knowledge-system/issues/3) and [#4](https://github.com/ram290476/credit-union-knowledge-system/issues/4) own those behaviors. The stub abstains and contains no digits. |
+| 2026-10-24 | Group conflicts by metric, term, tier, and model-year window, not by product word | Product words split one rate change into several conflicts and hurt precision. Dividend is omitted because it tracks APY. |
+| 2026-10-24 | Merge model-year windows only when the overlap is at least half the shorter window | 2023–2026 and 2024–2027 are the same shifted auto table. 2021–2023 does not chain into 2024–2027. |
+| 2026-10-24 | Skip a group when the winning page lists more than one of the numbers | A rate menu, or Roth versus traditional on one page, is not a conflict. The winner is the newest snapshot, then the rate or fee path over a calculator, promo, or blog. |
+| 2026-10-24 | Reject model-year spans longer than 12 years at parse time | A date such as 2026-09 was being read as a century-rolled model year and joining unrelated APR groups. |

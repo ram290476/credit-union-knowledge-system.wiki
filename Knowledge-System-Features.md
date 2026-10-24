@@ -5,7 +5,7 @@
 | Feature | Requirement (assignment) | Planned approach | Status | Issue |
 |---|---|---|---|---|
 | Accurate answers | The current, correctly tiered value. A stale value anywhere in the answer scores zero, so the answer can't list every number | Qualifier-aware fact matching; return only the winning value | Planned | [#4](https://github.com/ram290476/credit-union-knowledge-system/issues/4) |
-| Cross-snapshot conflict resolution | `conflicts()` lists real contradictions with the right winner. Tiers are not conflicts | Group by qualifiers; authority + recency rules with a written reason | Planned | [#3](https://github.com/ram290476/credit-union-knowledge-system/issues/3) |
+| Cross-snapshot conflict resolution | `conflicts()` lists real contradictions with the right winner. Tiers are not conflicts | `knowledge/conflicts.py` groups by metric, term, tier, and model-year window; newest high-authority page wins | Implemented | [#3](https://github.com/ram290476/credit-union-knowledge-system/issues/3) |
 | Citations | `Source(url, snapshot_id, quote)`; the right page earns extra credit | Carry provenance from ingestion through to the answer | Planned | [#4](https://github.com/ram290476/credit-union-knowledge-system/issues/4) |
 | Abstention | When the site doesn't say, answer "I don't know" (`confident=False`) | Support threshold; no guessing | Planned | [#4](https://github.com/ram290476/credit-union-knowledge-system/issues/4) |
 | Freshness / temporal awareness | No `as_of` → latest snapshot; `as_of` → the site as it stood on that date (e.g. a jumbo cert at 3.90% in May vs 4.00% in Sep) | Versioned store keyed by `taken_on` | Planned | [#2](https://github.com/ram290476/credit-union-knowledge-system/issues/2) |
