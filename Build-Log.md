@@ -107,3 +107,6 @@ The public file has no conflicts gold set, so that pillar is omitted. Every cate
 | 2026-10-24 | No separate index | Scanning one snapshot's facts answered the practice set with a p95 of 0.15 seconds. |
 | 2026-10-24 | Record 0.969 and leave `dup-005` to the optional judge | `must_include` is empty, so the deterministic scorer scores that item 0. Hard-coding the 40 practice answers would not help the hidden set. |
 | 2026-10-24 | Do not run the public eval in CI | The website snapshots are not committed. `validate` keeps the synthetic five-snapshot smoke. |
+
+### 2026-10-24 (PT): Validation page
+- Added the [Validation](Validation) wiki page: the validate workflow, local commands, the practice evaluation (0.969, one miss dup-005, p95 0.15 s), the CI run history and the deploy note.

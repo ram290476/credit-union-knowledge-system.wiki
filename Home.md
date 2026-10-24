@@ -18,7 +18,8 @@ A knowledge system that knows **what's true now**. It reads five snapshots of a 
 5. [Backend Implementation](Backend-Implementation)
 6. [Harness](Harness)
 7. [Components](Components)
-8. [Build Log](Build-Log)
+8. [Validation](Validation)
+9. [Build Log](Build-Log)
 
 ## Issues
 - [#1 Build log](https://github.com/ram290476/credit-union-knowledge-system/issues/1)

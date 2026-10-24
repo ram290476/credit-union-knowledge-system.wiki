@@ -6,4 +6,5 @@
 5. [Backend Implementation](Backend-Implementation)
 6. [Harness](Harness)
 7. [Components](Components)
-8. [Build Log](Build-Log)
+8. [Validation](Validation)
+9. [Build Log](Build-Log)
