@@ -59,7 +59,7 @@ Build a knowledge system that knows what's true *now*. The input is five snapsho
 
 - Pull request: [#15](https://github.com/ram290476/credit-union-knowledge-system/pull/15)
 - Squash commit: [`f7f5ca3`](https://github.com/ram290476/credit-union-knowledge-system/commit/f7f5ca35024f84873624ef2fcac9c2be7e8001a6) — `Record the practice-question score from run_eval.py. (#15)`
-- `validate` passed on the PR (run [40126659505](https://github.com/ram290476/credit-union-knowledge-system/actions/runs/40126659505)). The only workflow is `validate`. No deploy or Terraform plan ran.
+- `validate` passed on the PR (run [40126659505](https://github.com/ram290476/credit-union-knowledge-system/actions/runs/40126659505)) and again on the push to `main` (run [40126734510](https://github.com/ram290476/credit-union-knowledge-system/actions/runs/40126734510)). The only workflow is `validate`. No deploy or Terraform plan ran.
 
 `harness/run_eval.py` on the 40 public questions, with `ANTHROPIC_API_KEY` unset:
 
