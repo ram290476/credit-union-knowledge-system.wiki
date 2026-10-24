@@ -3,6 +3,7 @@
 ## Cloud coding environment
 - A Cursor cloud coding agent on a Cursor-managed Linux VM ([session](https://cursor.com/agents/bc-1f8c6c8f-dca4-5edb-a673-3d21abc4824a)). It received the assignment PDF and the participant kit.
 - Workflow: work on a branch → pull request into `main`. As of 2026-10-24 PT there are **no branches other than main and no PRs**.
+- Standard workflow for new work is in [`AGENTS.md`](https://github.com/ram290476/credit-union-knowledge-system/blob/main/AGENTS.md). Wiki-update rule added in [#8](https://github.com/ram290476/credit-union-knowledge-system/issues/8) (2026-10-24).
 
 ## Kit scoring harness (provided)
 - `harness/contract.py`: the dataclasses and the protocol.
