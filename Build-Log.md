@@ -15,8 +15,22 @@ Build a knowledge system that knows what's true *now*. The input is five snapsho
 - Moved the Build Log from `docs/BUILD_LOG.md` to this page. The file on main now points here.
 - Status at the time of writing: only the `main` branch, no PRs. Solution code has not landed yet, so the wiki marks all solution components as planned.
 
+## 2026-10-24 (PT): snapshot ingestion merged
+
+[#2](https://github.com/ram290476/credit-union-knowledge-system/issues/2) is on `main`.
+
+- Pull request: [#12](https://github.com/ram290476/credit-union-knowledge-system/pull/12)
+- Squash commit: [`b56b20c`](https://github.com/ram290476/credit-union-knowledge-system/commit/b56b20cacb52b601e5647d382195cd65e4b87504) — `Ingest website snapshots into a versioned page and fact store. (#12)`
+- `validate` passed on the PR and again on the push to `main`. No deploy or Terraform workflow exists, so there was no plan to cancel.
+
+`ingest()` now keeps every page, passage, and qualified fact with its snapshot, date, and canonical URL. `answer()` still abstains and `conflicts()` still returns nothing. Component status: [Components](Components), [Architecture](Architecture), [Backend Implementation](Backend-Implementation).
+
+![Ingestion unit tests, 13 ok](images/ingest-unit-tests.png)
+
+![Five-snapshot smoke: 3294 pages, 13663 facts, smoke ok](images/ingest-five-snapshot-smoke.png)
+
 ## Plan going forward
-1. Snapshot ingestion ([#2](https://github.com/ram290476/credit-union-knowledge-system/issues/2)): parse the five snapshots into dated, page-level documents with source metadata.
+1. Snapshot ingestion ([#2](https://github.com/ram290476/credit-union-knowledge-system/issues/2)): merged in [#12](https://github.com/ram290476/credit-union-knowledge-system/pull/12).
 2. Conflict resolution ([#3](https://github.com/ram290476/credit-union-knowledge-system/issues/3)): detect facts that differ across snapshots and prefer the most recent authoritative source, recording why.
 3. Answer generation ([#4](https://github.com/ram290476/credit-union-knowledge-system/issues/4)): retrieve, answer with citations (snapshot + page), and abstain when unsupported.
 4. Evaluation ([#5](https://github.com/ram290476/credit-union-knowledge-system/issues/5)): run the kit's scoring tools on the practice questions and iterate.
@@ -27,3 +41,9 @@ Build a knowledge system that knows what's true *now*. The input is five snapsho
 |---|---|---|
 | 2026-10-24 | Use a cloud coding agent + PR workflow | Reproducible, reviewable history |
 | 2026-10-24 | Move the build log and design docs to the GitHub wiki | Multi-page docs with navigation; keeps main focused on code |
+| 2026-10-24 | Stdlib only for ingestion; no API keys and no network | The harness must run offline. Facts are structured so later steps do not re-parse markdown. |
+| 2026-10-24 | Do not commit the real website snapshots | The assignment says not to redistribute them. CI smoke uses five synthetic snapshots with the same ids and dates. |
+| 2026-10-24 | Blank amounts in the fact `template`, and keep balance tiers in the label | Later conflict grouping can compare the same statement without merging two tiers or an APY with an APR. |
+| 2026-10-24 | `as_of` uses `taken_on`, and re-ingest replaces by `snapshot_id` | Out-of-order calls still resolve 2026-05-31 to `02_2026-05-19_recrawl`. |
+| 2026-10-24 | Canonical URL: lower-case host, drop `www.`, drop the fragment, strip a trailing slash, keep the query | The same page lines up across the five crawls. |
+| 2026-10-24 | Leave `answer()` and `conflicts()` as protocol stubs | [#3](https://github.com/ram290476/credit-union-knowledge-system/issues/3) and [#4](https://github.com/ram290476/credit-union-knowledge-system/issues/4) own those behaviors. The stub abstains and contains no digits. |

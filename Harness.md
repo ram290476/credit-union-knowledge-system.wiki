@@ -2,7 +2,7 @@
 
 ## Cloud coding environment
 - A Cursor cloud coding agent on a Cursor-managed Linux VM ([session](https://cursor.com/agents/bc-1f8c6c8f-dca4-5edb-a673-3d21abc4824a)). It received the assignment PDF and the participant kit.
-- Workflow: work on a branch → pull request into `main`. As of 2026-10-24 PT there are **no branches other than main and no PRs**.
+- Workflow: work on a branch → pull request into `main`. Snapshot ingestion landed in [#12](https://github.com/ram290476/credit-union-knowledge-system/pull/12) ([`b56b20c`](https://github.com/ram290476/credit-union-knowledge-system/commit/b56b20cacb52b601e5647d382195cd65e4b87504)).
 - Standard workflow for new work is in [`AGENTS.md`](https://github.com/ram290476/credit-union-knowledge-system/blob/main/AGENTS.md). Wiki-update rule added in [#8](https://github.com/ram290476/credit-union-knowledge-system/issues/8) and amended in [#10](https://github.com/ram290476/credit-union-knowledge-system/issues/10) (2026-10-24).
 
 ## Kit scoring harness (provided)
@@ -16,7 +16,7 @@
 Python. The stack inside `solution.py` is open (rules, embeddings, LLM); the choice is **planned** and will be recorded in `NOTES.md` and the [Build Log](Build-Log).
 
 ## CI
-None is configured yet (planned: run the public eval on each PR, [#5](https://github.com/ram290476/credit-union-knowledge-system/issues/5)).
+`.github/workflows/validate.yml` runs ruff, unit tests, and a five-snapshot fixture smoke on pull requests and on pushes to `main` ([#12](https://github.com/ram290476/credit-union-knowledge-system/pull/12)). Running the public eval in CI is still [#5](https://github.com/ram290476/credit-union-knowledge-system/issues/5).
 
 ## Dev & test loop
 Implement → run the public eval → read the missed questions → iterate → open a PR.
