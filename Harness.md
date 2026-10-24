@@ -2,7 +2,7 @@
 
 ## Cloud coding environment
 - A Cursor cloud coding agent on a Cursor-managed Linux VM ([session](https://cursor.com/agents/bc-1f8c6c8f-dca4-5edb-a673-3d21abc4824a)). It received the assignment PDF and the participant kit.
-- Workflow: work on a branch → pull request into `main`. Snapshot ingestion landed in [#12](https://github.com/ram290476/credit-union-knowledge-system/pull/12) ([`b56b20c`](https://github.com/ram290476/credit-union-knowledge-system/commit/b56b20cacb52b601e5647d382195cd65e4b87504)).
+- Workflow: work on a branch → pull request into `main`. Snapshot ingestion landed in [#12](https://github.com/ram290476/credit-union-knowledge-system/pull/12). Conflict resolution landed in [#13](https://github.com/ram290476/credit-union-knowledge-system/pull/13). Answers landed in [#14](https://github.com/ram290476/credit-union-knowledge-system/pull/14).
 - Standard workflow for new work is in [`AGENTS.md`](https://github.com/ram290476/credit-union-knowledge-system/blob/main/AGENTS.md). Wiki-update rule added in [#8](https://github.com/ram290476/credit-union-knowledge-system/issues/8) and amended in [#10](https://github.com/ram290476/credit-union-knowledge-system/issues/10) (2026-10-24).
 
 ## Kit scoring harness (provided)

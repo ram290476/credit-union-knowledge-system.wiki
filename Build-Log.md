@@ -41,12 +41,24 @@ Build a knowledge system that knows what's true *now*. The input is five snapsho
 
 ![Conflict resolution self-test and five-snapshot conflicts](images/conflicts-selftest.png)
 
+## 2026-10-24 (PT): answers with citations or abstention merged
+
+[#4](https://github.com/ram290476/credit-union-knowledge-system/issues/4) is on `main`.
+
+- Pull request: [#14](https://github.com/ram290476/credit-union-knowledge-system/pull/14)
+- Squash commit: [`5cc75dc`](https://github.com/ram290476/credit-union-knowledge-system/commit/5cc75dcc83cdc901466242fa104c8d6b7a038cae) — `Answer from the snapshot in effect, with citations or abstention. (#14)`
+- `validate` passed on the PR (run [40126281462](https://github.com/ram290476/credit-union-knowledge-system/actions/runs/40126281462)) and again on the push to `main` (run [40126335246](https://github.com/ram290476/credit-union-knowledge-system/actions/runs/40126335246)). The only workflow is `validate`. No deploy or Terraform plan ran, so nothing was canceled.
+
+`answer(question, as_of)` reads only the snapshot in effect. Rate answers keep term, tier, and model year and cite the page. A 7/1 ARM rate abstains with no digits. A local practice run of the 40 public questions scored 0.969. Writing that score into the README is [#5](https://github.com/ram290476/credit-union-knowledge-system/issues/5). Component status: [Components](Components), [Architecture](Architecture), [Backend Implementation](Backend-Implementation).
+
+![Answers with citations, an as-of date, and abstention](images/answers-citations.png)
+
 ## Plan going forward
 1. Snapshot ingestion ([#2](https://github.com/ram290476/credit-union-knowledge-system/issues/2)): merged in [#12](https://github.com/ram290476/credit-union-knowledge-system/pull/12).
 2. Conflict resolution ([#3](https://github.com/ram290476/credit-union-knowledge-system/issues/3)): merged in [#13](https://github.com/ram290476/credit-union-knowledge-system/pull/13).
-3. Answer generation ([#4](https://github.com/ram290476/credit-union-knowledge-system/issues/4)): retrieve, answer with citations (snapshot + page), and abstain when unsupported.
-4. Evaluation ([#5](https://github.com/ram290476/credit-union-knowledge-system/issues/5)): run the kit's scoring tools on the practice questions and iterate.
-5. Docs: README with setup, architecture, decisions and score.
+3. Answer generation ([#4](https://github.com/ram290476/credit-union-knowledge-system/issues/4)): merged in [#14](https://github.com/ram290476/credit-union-knowledge-system/pull/14).
+4. Evaluation ([#5](https://github.com/ram290476/credit-union-knowledge-system/issues/5)): run the kit's scoring tools on the practice questions, record the score in the README, and note the one item the deterministic scorer cannot grade.
+5. Docs: README with setup, architecture, decisions and score. That score lands with [#5](https://github.com/ram290476/credit-union-knowledge-system/issues/5).
 
 ## Decision log
 | Date | Decision | Why |
@@ -63,3 +75,10 @@ Build a knowledge system that knows what's true *now*. The input is five snapsho
 | 2026-10-24 | Merge model-year windows only when the overlap is at least half the shorter window | 2023–2026 and 2024–2027 are the same shifted auto table. 2021–2023 does not chain into 2024–2027. |
 | 2026-10-24 | Skip a group when the winning page lists more than one of the numbers | A rate menu, or Roth versus traditional on one page, is not a conflict. The winner is the newest snapshot, then the rate or fee path over a calculator, promo, or blog. |
 | 2026-10-24 | Reject model-year spans longer than 12 years at parse time | A date such as 2026-09 was being read as a century-rolled model year and joining unrelated APR groups. |
+| 2026-10-24 | `answer()` reads only `snapshot_as_of` | An as-of date must not mention a rate from a later crawl. 2026-05-31 stays on `02_2026-05-19_recrawl`. |
+| 2026-10-24 | Prefer the official product path inside one snapshot | A calculator or switch page on the same crawl can still show the previous auto or mortgage table. |
+| 2026-10-24 | Keep a dollar amount inside a descriptive program cell | A 30-year mortgage row labeled with "$100,000 or less" was being parsed as a money value, so the term disappeared. |
+| 2026-10-24 | Take a publication date from the first 500 characters | A later date inside an older article was winning the branch-count boilerplate. |
+| 2026-10-24 | Abstain with a fixed sentence and no digits | Unpublished rates (7/1 ARM, construction loan) must not guess. The scorer treats extra numbers as a failed refusal. |
+| 2026-10-24 | Attach `conflict_note` only on a whole-token match | "2.50%" is not inside "12.50%". The note can name stale values; the answer text does not. |
+| 2026-10-24 | No separate index | Scanning one snapshot's facts answered the practice set with a p95 of 0.15 seconds. |
